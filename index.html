@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ja">
 <head>
@@ -8,501 +7,229 @@
 <title>PetCam</title>
 <style>
 :root{color-scheme:dark;--bg:#101914;--p:#1c2a21;--p2:#293b30;--g:#b5dda9;--m:#a9b8ab}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(#2b4032,#101914 55%);color:#f5f7f3;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:850px;margin:auto;padding:20px 13px 40px}
-.head,.brand,.tabs,.actions,.inline,.record{display:flex;align-items:center;gap:9px}
-.head{justify-content:space-between;margin-bottom:16px}
-.logo{background:var(--g);color:#18301e;border-radius:13px;padding:9px;font-size:22px}
-.brand h1{font-size:20px;margin:0}
-.muted,.sub,small{color:var(--m);font-size:12px}
-.pill,.status{background:#26382c;border-radius:12px;padding:10px}
-.tabs{margin-bottom:13px}
-.tab,.btn{border:0;border-radius:11px;padding:12px;background:var(--p2);color:white;font-weight:700}
-.tab{flex:1}
-.active,.primary{background:var(--g)!important;color:#17301d!important}
-.danger{background:#61342f}
-.panel{background:var(--p);border:1px solid #ffffff18;border-radius:17px;padding:15px;margin-bottom:13px}
-.hidden{display:none!important}
-h2{font-size:16px;margin:0 0 8px}
-.sub{margin:0 0 12px}
-.field{margin:10px 0}
-.field label{display:block;color:var(--m);font-size:12px;margin-bottom:5px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#2b4032,#101914 55%);color:#f5f7f3;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:850px;margin:auto;padding:20px 13px 40px}.head,.brand,.tabs,.actions,.inline,.record{display:flex;align-items:center;gap:9px}
+.head{justify-content:space-between;margin-bottom:16px}.logo{background:var(--g);color:#18301e;border-radius:13px;padding:9px;font-size:22px}
+.brand h1{font-size:20px;margin:0}.muted,.sub,small{color:var(--m);font-size:12px}.pill,.status{background:#26382c;border-radius:12px;padding:10px}
+.tabs{margin-bottom:13px}.tab,.btn{border:0;border-radius:11px;padding:12px;background:var(--p2);color:white;font-weight:700}.tab{flex:1}.active,.primary{background:var(--g)!important;color:#17301d!important}.danger{background:#61342f}
+.panel{background:var(--p);border:1px solid #ffffff18;border-radius:17px;padding:15px;margin-bottom:13px}.hidden{display:none!important}
+h2{font-size:16px;margin:0 0 8px}.sub{margin:0 0 12px}.field{margin:10px 0}.field label{display:block;color:var(--m);font-size:12px;margin-bottom:5px}
 .field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff25;background:#101914;color:white;font-size:16px}
-.actions .btn{flex:1}
-.video{aspect-ratio:16/9;background:#080d09;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:12px 0}
-.video video{width:100%;height:100%;object-fit:contain;display:none}
-.placeholder{text-align:center;color:var(--m)}
-.big{font-size:40px}
-.status{font-size:13px;color:var(--m);margin:10px 0}
-.ok{color:var(--g)}
-.err{color:#ff9a90}
-.record{justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff18}
-.record button{padding:8px;font-size:12px}
+.actions .btn{flex:1}.video{aspect-ratio:16/9;background:#080d09;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:12px 0}
+.video video{width:100%;height:100%;object-fit:contain;display:none}.placeholder{text-align:center;color:var(--m)}.big{font-size:40px}
+.status{font-size:13px;color:var(--m);margin:10px 0}.ok{color:var(--g)}.err{color:#ff9a90}
+.record{justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff18}.record button{padding:8px;font-size:12px}
 .notice{background:#3b3020;color:#f4d5a4;border-radius:12px;padding:12px;font-size:12px;margin-top:12px}
-input[type=range]{accent-color:var(--g)}
-@media(min-width:720px){.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
+input[type=range]{accent-color:var(--g)}@media(min-width:720px){.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
 </style>
 </head>
 <body>
 <main>
-<header class="head">
-<div class="brand">
-<div class="logo">🐾</div>
-<div><h1>PetCam</h1><small>おうちの見守りカメラ</small></div>
-</div>
-<span class="pill" id="conn">未ログイン</span>
-</header>
-
+<header class="head"><div class="brand"><div class="logo">🐾</div><div><h1>PetCam</h1><small>おうちの見守りカメラ</small></div></div><span class="pill" id="conn">未ログイン</span></header>
 <section class="panel">
-<h2>クラウド接続・ログイン</h2>
-<p class="sub">SupabaseのURLと公開キーを入力。同じアカウントで2台からログインします。</p>
-<div class="field">
-<label>Supabase Project URL</label>
-<input id="url" placeholder="https://xxxx.supabase.co">
-</div>
-<div class="field">
-<label>anon / publishable key</label>
-<input id="key" placeholder="sb_publishable_...">
-</div>
-<div class="field">
-<label>メールアドレス</label>
-<input id="email" type="email">
-</div>
-<div class="field">
-<label>パスワード</label>
-<input id="pass" type="password">
-</div>
-<div class="actions">
-<button class="btn primary" id="login">ログイン / 新規登録</button>
-<button class="btn" id="logout">ログアウト</button>
-</div>
+<h2>クラウド接続・ログイン</h2><p class="sub">SupabaseのURLと公開キーを入力。同じアカウントで2台からログインします。</p>
+<div class="field"><label>Supabase Project URL</label><input id="url" placeholder="https://xxxx.supabase.co"></div>
+<div class="field"><label>anon / publishable key</label><input id="key" placeholder="sb_publishable_..."></div>
+<div class="field"><label>メールアドレス</label><input id="email" type="email"></div>
+<div class="field"><label>パスワード</label><input id="pass" type="password"></div>
+<div class="actions"><button class="btn primary" id="login">ログイン / 新規登録</button><button class="btn" id="logout">ログアウト</button></div>
 <div class="status" id="auth">Supabaseの設定が必要です。</div>
 </section>
-
-<div class="tabs">
-<button class="tab active" id="camTab">📷 サブiPhone：カメラ</button>
-<button class="tab" id="histTab">🎞 メイン：履歴</button>
-</div>
-
+<div class="tabs"><button class="tab active" id="camTab">📷 サブiPhone：カメラ</button><button class="tab" id="histTab">🎞 メイン：履歴</button></div>
 <div class="cols">
 <section class="panel" id="camera">
-<h2>動体検知カメラ</h2>
-<p class="sub">カメラを開始し、この画面を開いたままにしてください。</p>
-<div class="video">
-<video id="v" autoplay muted playsinline></video>
-<div class="placeholder" id="ph"><div class="big">🐶 🐱</div>カメラ待機中</div>
-</div>
-<div class="actions">
-<button class="btn primary" id="start">カメラ・検知開始</button>
-<button class="btn danger" id="stop" disabled>停止</button>
-</div>
+<h2>動体検知カメラ</h2><p class="sub">カメラを開始し、この画面を開いたままにしてください。</p>
+<div class="video"><video id="v" autoplay muted playsinline></video><div class="placeholder" id="ph"><div class="big">🐶 🐱</div>カメラ待機中</div></div>
+<div class="actions"><button class="btn primary" id="start">カメラ・検知開始</button><button class="btn danger" id="stop" disabled>停止</button></div>
 <div class="status" id="camStatus">ログイン後に開始できます。</div>
-<div class="field">
-<label>動体検知感度：<b id="sv">18</b></label>
-<input id="sens" type="range" min="8" max="35" value="18">
-</div>
-<div class="field">
-<label>動きが止まってから録画終了</label>
-<select id="quiet">
-<option value="3">3秒</option>
-<option value="5" selected>5秒</option>
-<option value="8">8秒</option>
-</select>
-</div>
-<div class="field">
-<label>最大録画時間</label>
-<select id="max">
-<option>15</option>
-<option selected>30</option>
-<option>45</option>
-</select>
-</div>
-<p class="muted">画面全体の変化で検知するため、照明や影にも反応します。約3秒の先行映像を保持します。</p>
+<div class="field"><label>動体検知感度：<b id="sv">18</b></label><input id="sens" type="range" min="8" max="35" value="18"></div>
+<div class="field"><label>動きが止まってから録画終了</label><select id="quiet"><option value="3">3秒</option><option value="5" selected>5秒</option><option value="8">8秒</option></select></div>
+<div class="field"><label>最大録画時間</label><select id="max"><option>15</option><option selected>30</option><option>45</option></select></div>
+<p class="muted">動きを検知した時点から録画します。検知前の映像は保存しません。</p>
 </section>
-
 <section class="panel hidden" id="history">
-<h2>クラウド録画履歴</h2>
-<p class="sub">4G・5Gからもアクセスできます。</p>
-<button class="btn" id="refresh">履歴を更新</button>
-<div class="status" id="usage">容量情報未取得</div>
-<div id="list" class="muted">ログインして更新してください。</div>
+<h2>クラウド録画履歴</h2><p class="sub">4G・5Gからもアクセスできます。</p>
+<button class="btn" id="refresh">履歴を更新</button><div class="status" id="usage">容量情報未取得</div><div id="list" class="muted">ログインして更新してください。</div>
 </section>
 </div>
-
-<div class="notice">
-<b>iPhoneの制約：</b>
-Safari/PWAでは画面ロックや別アプリへの切替でカメラ処理が停止する場合があります。常時監視には画面を点灯したままにしてください。充電中は通気を確保し、熱くなったら停止してください。
-</div>
+<div class="notice"><b>iPhoneの制約：</b>Safariでは画面ロックや別アプリへの切替でカメラ処理が停止する場合があります。常時監視には画面を点灯したままにしてください。充電中は通気を確保し、熱くなったら停止してください。</div>
 <p class="muted">Supabaseの非公開ストレージに保存します。無料枠・通信量はプランにより変わるためダッシュボードで確認してください。</p>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=x=>document.getElementById(x);
-
 let db,user,stream,rec,raf,prev=null;
-let pre=[],parts=[],active=false,last=0,began=0,busy=false;
+let recordingParts=[],recordingActive=false,lastMotion=0,recordingStarted=0;
+let uploadQueue=Promise.resolve(),stoppingCamera=false;
 
-function status(id,t,cl=''){
-  $(id).textContent=t;
-  $(id).className='status '+cl;
-}
-
+function status(id,t,cl=''){$(id).textContent=t;$(id).className='status '+cl}
 function tab(t){
-  $('camera').classList.toggle('hidden',t!=='cam');
-  $('history').classList.toggle('hidden',t!=='hist');
-  $('camTab').classList.toggle('active',t==='cam');
-  $('histTab').classList.toggle('active',t==='hist');
+  $('camera').classList.toggle('hidden',t!=='cam');$('history').classList.toggle('hidden',t!=='hist');
+  $('camTab').classList.toggle('active',t==='cam');$('histTab').classList.toggle('active',t==='hist');
 }
-
-$('camTab').onclick=()=>tab('cam');
-$('histTab').onclick=()=>tab('hist');
+$('camTab').onclick=()=>tab('cam');$('histTab').onclick=()=>tab('hist');
 $('sens').oninput=e=>$('sv').textContent=e.target.value;
 
 $('login').onclick=async()=>{
   try{
-    db=window.supabase.createClient(
-      $('url').value.trim(),
-      $('key').value.trim()
-    );
-    let r=await db.auth.signInWithPassword({
-      email:$('email').value.trim(),
-      password:$('pass').value
-    });
+    db=window.supabase.createClient($('url').value.trim(),$('key').value.trim());
+    let r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
     if(r.error&&r.error.message.toLowerCase().includes('invalid login')){
-      r=await db.auth.signUp({
-        email:$('email').value.trim(),
-        password:$('pass').value
-      });
+      r=await db.auth.signUp({email:$('email').value.trim(),password:$('pass').value});
     }
     if(r.error)throw r.error;
-    user=r.data.user;
-    $('conn').textContent=user?'ログイン済み':'確認メール待ち';
+    user=r.data.user;$('conn').textContent=user?'ログイン済み':'確認メール待ち';
     status('auth',user?'ログインしました':'メール確認後に再ログインしてください');
     if(user)await history();
-  }catch(e){
-    status('auth',e.message,'err');
-  }
+  }catch(e){status('auth',e.message,'err')}
 };
-
 $('logout').onclick=async()=>{
-  if(db)await db.auth.signOut();
-  user=null;
-  $('conn').textContent='未ログイン';
-  status('auth','ログアウトしました');
+  if(db)await db.auth.signOut();user=null;$('conn').textContent='未ログイン';status('auth','ログアウトしました');
 };
-
 async function auth(){
   if(!db)throw Error('Supabaseへログインしてください');
-  let r=await db.auth.getUser();
-  if(!r.data.user)throw Error('ログインしてください');
-  user=r.data.user;
+  const r=await db.auth.getUser();if(!r.data.user)throw Error('ログインしてください');user=r.data.user;
 }
 
-function begin(){
-  if(active||busy)return;
-  active=true;
-  began=Date.now();
-  parts=pre.slice();
-  status('camStatus','動きを検知！録画中');
-}
-
-function finish(){
-  if(!active)return;
-  active=false;
-  let mime=rec?.mimeType||parts[0]?.type||'video/webm';
-  let blob=new Blob(parts,{type:mime});
-  parts=[];
-  if(blob.size){
-    upload(blob).catch(e=>
-      status('camStatus','保存エラー：'+e.message,'err')
-    );
+/* 動きを検知したら録画機を新規作成。1本の録画セッション全体を1つのBlobにする */
+function startEventRecording(){
+  if(recordingActive||stoppingCamera||!stream)return;
+  try{
+    const candidates=['video/mp4;codecs="avc1.42E01E"','video/mp4','video/webm;codecs=vp8','video/webm'];
+    const mime=candidates.find(t=>MediaRecorder.isTypeSupported(t));
+    rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:450000}):new MediaRecorder(stream);
+    recordingParts=[];
+    recordingActive=true;
+    recordingStarted=Date.now();
+    rec.ondataavailable=e=>{
+      if(e.data&&e.data.size)recordingParts.push(e.data);
+    };
+    rec.onerror=e=>{
+      recordingActive=false;
+      status('camStatus','録画エラー：'+(e.error?.message||'MediaRecorder error'),'err');
+    };
+    rec.onstop=()=>{
+      const actualMime=rec.mimeType||recordingParts.find(p=>p.type)?.type||'video/mp4';
+      const blob=new Blob(recordingParts,{type:actualMime});
+      recordingParts=[];
+      recordingActive=false;
+      if(blob.size>0){
+        status('camStatus',`録画完了。保存中… ${(blob.size/1048576).toFixed(1)}MB`);
+        uploadQueue=uploadQueue.then(()=>upload(blob)).catch(e=>status('camStatus','保存エラー：'+e.message,'err'));
+      }else if(!stoppingCamera){
+        status('camStatus','録画データが空でした。もう一度試してください。','err');
+      }
+    };
+    rec.start();
+    status('camStatus',`動きを検知！録画中（${rec.mimeType||mime||'ブラウザ標準形式'}）`,'ok');
+  }catch(e){
+    recordingActive=false;
+    status('camStatus','録画開始エラー：'+e.message,'err');
   }
+}
+function stopEventRecording(){
+  if(!recordingActive||!rec||rec.state==='inactive')return;
+  try{rec.stop()}catch(e){status('camStatus','録画終了エラー：'+e.message,'err')}
 }
 
 function detect(){
-  let v=$('v');
+  const v=$('v');
   if(v.readyState>=2){
-    let c=document.createElement('canvas');
-    c.width=120;
-    c.height=68;
-    let x=c.getContext('2d',{willReadFrequently:true});
-    x.drawImage(v,0,0,120,68);
-    let a=x.getImageData(0,0,120,68).data,n=0;
-
-    if(prev){
-      for(let i=0;i<a.length;i+=16){
-        if(
-          Math.abs(a[i]-prev[i])+
-          Math.abs(a[i+1]-prev[i+1])+
-          Math.abs(a[i+2]-prev[i+2])>75
-        )n++;
-      }
-    }
-
+    const c=document.createElement('canvas');c.width=120;c.height=68;
+    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,120,68);
+    const a=x.getImageData(0,0,120,68).data;let n=0;
+    if(prev){for(let i=0;i<a.length;i+=16){if(Math.abs(a[i]-prev[i])+Math.abs(a[i+1]-prev[i+1])+Math.abs(a[i+2]-prev[i+2])>75)n++}}
     prev=a;
-    let ratio=n/(120*68/4);
-    let now=Date.now();
-
+    const ratio=n/(120*68/4),now=Date.now();
     if(ratio>Number($('sens').value)/100){
-      last=now;
-      begin();
+      lastMotion=now;
+      if(!recordingActive)startEventRecording();
     }
-
-    if(active&&now-last>Number($('quiet').value)*1000){
-      finish();
-    }
-
-    if(active&&now-began>Number($('max').value)*1000){
-      finish();
-    }
+    if(recordingActive&&now-lastMotion>Number($('quiet').value)*1000)stopEventRecording();
+    if(recordingActive&&now-recordingStarted>Number($('max').value)*1000)stopEventRecording();
   }
-  raf=requestAnimationFrame(detect);
+  if(!stoppingCamera)raf=requestAnimationFrame(detect);
 }
 
 async function upload(blob){
-  if(busy)return;
-  busy=true;
-
-  try{
-    await auth();
-
-    let now=new Date();
-    let mime=blob.type||rec?.mimeType||'video/webm';
-
-    // 動画形式に合わせて拡張子とContent-Typeを決定
-    let ext=mime.toLowerCase().includes('mp4')?'mp4':'webm';
-
-    let path=
-      `${user.id}/${now.toISOString().slice(0,10)}/${Date.now()}.${ext}`;
-
-    let a=await db.storage.from('pet-events').upload(
-      path,
-      blob,
-      {contentType:mime}
-    );
-
-    if(a.error)throw a.error;
-
-    let b=await db.from('pet_recordings').insert({
-      user_id:user.id,
-      storage_path:path,
-      created_at:now.toISOString(),
-      bytes:blob.size
-    });
-
-    if(b.error){
-      await db.storage.from('pet-events').remove([path]);
-      throw b.error;
-    }
-
-    status(
-      'camStatus',
-      `クラウド保存完了 ${(blob.size/1048576).toFixed(1)}MB (${ext.toUpperCase()})`,
-      'ok'
-    );
-
-    await history();
-
-  }finally{
-    busy=false;
-  }
+  await auth();
+  const now=new Date(),mime=blob.type||'video/mp4';
+  const ext=mime.toLowerCase().includes('mp4')?'mp4':'webm';
+  const path=`${user.id}/${now.toISOString().slice(0,10)}/${Date.now()}.${ext}`;
+  const a=await db.storage.from('pet-events').upload(path,blob,{contentType:mime});
+  if(a.error)throw a.error;
+  const b=await db.from('pet_recordings').insert({user_id:user.id,storage_path:path,created_at:now.toISOString(),bytes:blob.size});
+  if(b.error){await db.storage.from('pet-events').remove([path]);throw b.error}
+  status('camStatus',`クラウド保存完了 ${(blob.size/1048576).toFixed(1)}MB (${ext.toUpperCase()})`,'ok');
+  await history();
 }
 
 $('start').onclick=async()=>{
   try{
     await auth();
-
-    if(!navigator.mediaDevices?.getUserMedia){
-      throw Error('HTTPSで開いてください');
-    }
-
-    if(!window.MediaRecorder){
-      throw Error('このブラウザは録画に対応していません');
-    }
-
-    stream=await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{
-        facingMode:'environment',
-        width:{ideal:1280},
-        height:{ideal:720}
-      }
-    });
-
-    $('v').srcObject=stream;
-    $('v').style.display='block';
-    $('ph').classList.add('hidden');
-
-    // MP4を優先。対応していなければWebMを選択
-    let candidates=[
-      'video/mp4;codecs="avc1.42E01E"',
-      'video/mp4',
-      'video/webm;codecs=vp8',
-      'video/webm'
-    ];
-
-    let mime=candidates.find(t=>MediaRecorder.isTypeSupported(t));
-
-    if(!mime){
-      throw Error('このブラウザで録画できる動画形式がありません');
-    }
-
-    rec=new MediaRecorder(stream,{
-      mimeType:mime,
-      videoBitsPerSecond:450000
-    });
-
-    pre=[];
-    parts=[];
-
-    rec.ondataavailable=e=>{
-      if(e.data.size){
-        pre.push(e.data);
-        if(pre.length>3)pre.shift();
-        if(active)parts.push(e.data);
-      }
-    };
-
-    rec.start(1000);
-    prev=null;
+    if(!navigator.mediaDevices?.getUserMedia)throw Error('HTTPSで開いてください');
+    if(!window.MediaRecorder)throw Error('このブラウザは録画に対応していません');
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});
+    $('v').srcObject=stream;await $('v').play();$('v').style.display='block';$('ph').classList.add('hidden');
+    stoppingCamera=false;prev=null;lastMotion=Date.now();
     raf=requestAnimationFrame(detect);
-
-    $('start').disabled=true;
-    $('stop').disabled=false;
-    $('conn').textContent='カメラ稼働中';
-
-    status(
-      'camStatus',
-      `動体検知中。録画形式：${mime}。画面を開いたままにしてください。`,
-      'ok'
-    );
-
+    $('start').disabled=true;$('stop').disabled=false;$('conn').textContent='カメラ稼働中';
+    const supported=['video/mp4;codecs="avc1.42E01E"','video/mp4','video/webm;codecs=vp8','video/webm'].filter(t=>MediaRecorder.isTypeSupported(t));
+    status('camStatus',`動体検知中。録画対応形式：${supported.join(' / ')||'ブラウザ標準'}。画面を開いたままにしてください。`,'ok');
   }catch(e){
     status('camStatus',e.message,'err');
-    if(stream)stream.getTracks().forEach(t=>t.stop());
-    stream=null;
+    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
   }
 };
 
-$('stop').onclick=()=>{
-  cancelAnimationFrame(raf);
-
-  if(active)finish();
-  active=false;
-
-  if(rec&&rec.state!=='inactive')rec.stop();
-
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=null;
-
-  $('v').srcObject=null;
-  $('v').style.display='none';
-  $('ph').classList.remove('hidden');
-
-  $('start').disabled=false;
-  $('stop').disabled=true;
-  $('conn').textContent='停止';
-
-  status('camStatus','カメラを停止しました');
+$('stop').onclick=async()=>{
+  stoppingCamera=true;cancelAnimationFrame(raf);
+  if(recordingActive&&rec&&rec.state!=='inactive'){
+    await new Promise(resolve=>{
+      rec.addEventListener('stop',resolve,{once:true});
+      stopEventRecording();
+    });
+  }
+  if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+  $('v').srcObject=null;$('v').style.display='none';$('ph').classList.remove('hidden');
+  $('start').disabled=false;$('stop').disabled=true;$('conn').textContent='停止';
+  status('camStatus','カメラを停止しました。録画の保存処理はバックグラウンドで続きます。');
 };
 
 async function history(){
   await auth();
-
-  let r=await db.from('pet_recordings')
-    .select('*')
-    .order('created_at',{ascending:false})
-    .limit(100);
-
+  const r=await db.from('pet_recordings').select('*').order('created_at',{ascending:false}).limit(100);
   if(r.error)throw r.error;
-
-  let rows=r.data;
-  let total=rows.reduce((s,x)=>s+(x.bytes||0),0);
-
-  status(
-    'usage',
-    `${rows.length}件 / ${(total/1048576).toFixed(1)}MB（表示中の録画合計）`
-  );
-
+  const rows=r.data,total=rows.reduce((s,x)=>s+(x.bytes||0),0);
+  status('usage',`${rows.length}件 / ${(total/1048576).toFixed(1)}MB（表示中の録画合計）`);
   $('list').innerHTML='';
-
-  if(!rows.length){
-    $('list').textContent='録画はまだありません';
-    return;
-  }
-
-  for(let x of rows){
-    let d=document.createElement('div');
-    d.className='record';
-
-    let t=document.createElement('span');
-    let date=document.createElement('b');
+  if(!rows.length){$('list').textContent='録画はまだありません';return}
+  for(const x of rows){
+    const d=document.createElement('div');d.className='record';
+    const t=document.createElement('span'),date=document.createElement('b');
     date.textContent=new Date(x.created_at).toLocaleString('ja-JP');
-
-    let size=document.createElement('small');
-    size.textContent=`${(x.bytes/1048576).toFixed(1)}MB`;
-
+    const size=document.createElement('small');size.textContent=`${(x.bytes/1048576).toFixed(1)}MB`;
     t.append(date,document.createElement('br'),size);
-
-    let p=document.createElement('button');
-    p.className='btn';
-    p.textContent='再生';
-
+    const p=document.createElement('button');p.className='btn';p.textContent='再生';
     p.onclick=async()=>{
-      p.disabled=true;
-      p.textContent='準備中';
-
+      p.disabled=true;p.textContent='準備中';
       try{
-        let u=await db.storage.from('pet-events')
-          .createSignedUrl(x.storage_path,600);
-
-        if(u.error)throw u.error;
-
-        // 署名付き動画URLをブラウザで開く
-        window.location.href=u.data.signedUrl;
-
-      }catch(e){
-        alert('動画を開けませんでした：'+e.message);
-        p.disabled=false;
-        p.textContent='再生';
-      }
+        const u=await db.storage.from('pet-events').createSignedUrl(x.storage_path,600);
+        if(u.error)throw u.error;window.location.href=u.data.signedUrl;
+      }catch(e){alert('動画を開けませんでした：'+e.message);p.disabled=false;p.textContent='再生'}
     };
-
-    let del=document.createElement('button');
-    del.className='btn danger';
-    del.textContent='削除';
-
+    const del=document.createElement('button');del.className='btn danger';del.textContent='削除';
     del.onclick=async()=>{
       if(!confirm('この動画を削除？'))return;
-
-      let a=await db.storage.from('pet-events')
-        .remove([x.storage_path]);
-
-      if(a.error)return alert(a.error.message);
-
-      let b=await db.from('pet_recordings')
-        .delete()
-        .eq('id',x.id);
-
-      if(b.error)return alert(b.error.message);
-
+      const a=await db.storage.from('pet-events').remove([x.storage_path]);if(a.error)return alert(a.error.message);
+      const b=await db.from('pet_recordings').delete().eq('id',x.id);if(b.error)return alert(b.error.message);
       await history();
     };
-
-    let buttons=document.createElement('span');
-    buttons.className='inline';
-    buttons.append(p,del);
-
-    d.append(t,buttons);
-    $('list').append(d);
+    const buttons=document.createElement('span');buttons.className='inline';buttons.append(p,del);
+    d.append(t,buttons);$('list').append(d);
   }
 }
-
-$('refresh').onclick=()=>history().catch(e=>
-  status('usage',e.message,'err')
-);
+$('refresh').onclick=()=>history().catch(e=>status('usage',e.message,'err'));
 </script>
 </body>
 </html>
