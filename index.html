@@ -6,21 +6,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>PetCam</title>
 <style>
-:root{color-scheme:dark;--bg:#101914;--p:#1c2a21;--p2:#293b30;--g:#b5dda9;--m:#a9b8ab}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(#2b4032,#101914 55%);color:#f5f7f3;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+:root{color-scheme:light;--bg:#f4f7fb;--p:#ffffff;--p2:#eaf1f8;--g:#8fc8ee;--m:#64748b;--ink:#263445;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4fc 0%,#f7f9fc 48%,#f2f5f9 100%);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
 main{max-width:850px;margin:auto;padding:20px 13px 40px}.head,.brand,.tabs,.actions,.inline,.record{display:flex;align-items:center;gap:9px}
-.head{justify-content:space-between;margin-bottom:16px}.logo{background:var(--g);color:#18301e;border-radius:13px;padding:9px;font-size:22px}
-.brand h1{font-size:20px;margin:0}.muted,.sub,small{color:var(--m);font-size:12px}.pill,.status{background:#26382c;border-radius:12px;padding:10px}
-.tabs{margin-bottom:13px}.tab,.btn{border:0;border-radius:11px;padding:12px;background:var(--p2);color:white;font-weight:700}.tab{flex:1}.active,.primary{background:var(--g)!important;color:#17301d!important}.danger{background:#61342f}
-.panel{background:var(--p);border:1px solid #ffffff18;border-radius:17px;padding:15px;margin-bottom:13px}.hidden{display:none!important}
+.head{justify-content:space-between;margin-bottom:16px}.logo{background:#d9efff;color:#245779;border-radius:13px;padding:9px;font-size:22px}
+.brand h1{font-size:20px;margin:0}.muted,.sub,small{color:var(--m);font-size:12px}.pill,.status{background:#edf4fa;border:1px solid var(--line);border-radius:12px;padding:10px}
+.tabs{margin-bottom:13px}.tab,.btn{border:1px solid #d8e3ee;border-radius:11px;padding:12px;background:var(--p2);color:#30465c;font-weight:700;cursor:pointer}.tab{flex:1}.active,.primary{background:#cceaff!important;border-color:#a8d8f5!important;color:#174d70!important}.danger{background:#fff0ee;border-color:#f3c9c4;color:#a43e34}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px #35536b0b}.hidden{display:none!important}
 h2{font-size:16px;margin:0 0 8px}.sub{margin:0 0 12px}.field{margin:10px 0}.field label{display:block;color:var(--m);font-size:12px;margin-bottom:5px}
-.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff25;background:#101914;color:white;font-size:16px}
-.actions .btn{flex:1}.video{aspect-ratio:16/9;background:#080d09;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:12px 0}
+.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #d4e0eb;background:#fbfdff;color:var(--ink);font-size:16px}
+.actions .btn{flex:1}.video{aspect-ratio:16/9;background:#eaf1f7;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:12px 0}
 .video video{width:100%;height:100%;object-fit:contain;display:none}.placeholder{text-align:center;color:var(--m)}.big{font-size:40px}
-.status{font-size:13px;color:var(--m);margin:10px 0}.ok{color:var(--g)}.err{color:#ff9a90}
-.record{justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff18}.record button{padding:8px;font-size:12px}
-.notice{background:#3b3020;color:#f4d5a4;border-radius:12px;padding:12px;font-size:12px;margin-top:12px}
-input[type=range]{accent-color:var(--g)}@media(min-width:720px){.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
+.status{font-size:13px;color:var(--m);margin:10px 0}.ok{color:#24784b}.err{color:#b33b32}.cam-indicator{display:flex;align-items:center;gap:8px;background:#f0f5f9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;font-weight:700}.cam-indicator .dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;display:inline-block}.cam-indicator.live{background:#fff2f0;color:#a33b34}.cam-indicator.live .dot{background:#e05252}.cam-indicator.busy{background:#fff8e8;color:#8a641c}.cam-indicator.busy .dot{background:#e5ad35}.cam-indicator.good{background:#edf9f1;color:#24784b}.cam-indicator.good .dot{background:#35a866}
+.record{justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.record button{padding:8px;font-size:12px}.record-info{min-width:0;overflow-wrap:anywhere}.record-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}.favorite{background:#fff8df;border-color:#f0d78a;color:#8a641c}.notice{background:#fff8e8;border:1px solid #f2dfb3;color:#785a24;border-radius:12px;padding:12px;font-size:12px;margin-top:12px}
+input[type=range]{accent-color:#55a9dc}@media(min-width:720px){.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}@media(max-width:480px){.record{align-items:flex-start;flex-direction:column}.record-actions{width:100%;justify-content:flex-start}.record-actions .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -41,15 +40,15 @@ input[type=range]{accent-color:var(--g)}@media(min-width:720px){.cols{display:gr
 <h2>動体検知カメラ</h2><p class="sub">カメラを開始し、この画面を開いたままにしてください。</p>
 <div class="video"><video id="v" autoplay muted playsinline></video><div class="placeholder" id="ph"><div class="big">🐶 🐱</div>カメラ待機中</div></div>
 <div class="actions"><button class="btn primary" id="start">カメラ・検知開始</button><button class="btn danger" id="stop" disabled>停止</button></div>
-<div class="status" id="camStatus">ログイン後に開始できます。</div>
+<div class="cam-indicator" id="recordingStatus"><span class="dot"></span><span id="recordingLabel">待機中</span></div><div class="status" id="camStatus">ログイン後に開始できます。</div>
 <div class="field"><label>動体検知感度：<b id="sv">18</b></label><input id="sens" type="range" min="8" max="35" value="18"></div>
-<div class="field"><label>動きが止まってから録画終了</label><select id="quiet"><option value="3">3秒</option><option value="5" selected>5秒</option><option value="8">8秒</option></select></div>
-<div class="field"><label>最大録画時間</label><select id="max"><option>15</option><option selected>30</option><option>45</option></select></div>
-<p class="muted">動きを検知した時点から録画します。検知前の映像は保存しません。</p>
+<div class="field"><label>動きが止まってから録画終了</label><select id="quiet"><option value="5">5秒</option><option value="10" selected>10秒</option><option value="15">15秒</option><option value="30">30秒</option></select></div>
+<div class="field"><label>最大録画時間（動きが続いた場合）</label><select id="max"><option>60</option><option selected>90</option><option>120</option></select></div>
+<p class="muted">動きを検知すると録画開始。最低30秒は録画し、その後は動きが止まると終了します。検知前の映像は保存しません。</p>
 </section>
 <section class="panel hidden" id="history">
 <h2>クラウド録画履歴</h2><p class="sub">4G・5Gからもアクセスできます。</p>
-<button class="btn" id="refresh">履歴を更新</button><div class="status" id="usage">容量情報未取得</div><div id="list" class="muted">ログインして更新してください。</div>
+<div class="actions"><button class="btn" id="refresh">履歴を更新</button><button class="btn danger" id="bulkDelete">お気に入り以外を一括削除</button></div><div class="status" id="usage">容量情報未取得</div><div id="list" class="muted">ログインして更新してください。</div>
 </section>
 </div>
 <div class="notice"><b>iPhoneの制約：</b>Safariでは画面ロックや別アプリへの切替でカメラ処理が停止する場合があります。常時監視には画面を点灯したままにしてください。充電中は通気を確保し、熱くなったら停止してください。</div>
@@ -63,6 +62,7 @@ let recordingParts=[],recordingActive=false,lastMotion=0,recordingStarted=0;
 let uploadQueue=Promise.resolve(),stoppingCamera=false;
 
 function status(id,t,cl=''){$(id).textContent=t;$(id).className='status '+cl}
+function cameraState(label,kind=''){ $('recordingLabel').textContent=label; $('recordingStatus').className='cam-indicator '+kind; }
 function tab(t){
   $('camera').classList.toggle('hidden',t!=='cam');$('history').classList.toggle('hidden',t!=='hist');
   $('camTab').classList.toggle('active',t==='cam');$('histTab').classList.toggle('active',t==='hist');
@@ -106,6 +106,7 @@ function startEventRecording(){
     };
     rec.onerror=e=>{
       recordingActive=false;
+      cameraState('録画エラー','');
       status('camStatus','録画エラー：'+(e.error?.message||'MediaRecorder error'),'err');
     };
     rec.onstop=()=>{
@@ -114,16 +115,20 @@ function startEventRecording(){
       recordingParts=[];
       recordingActive=false;
       if(blob.size>0){
+        cameraState('クラウドへ保存中','busy');
         status('camStatus',`録画完了。保存中… ${(blob.size/1048576).toFixed(1)}MB`);
         uploadQueue=uploadQueue.then(()=>upload(blob)).catch(e=>status('camStatus','保存エラー：'+e.message,'err'));
       }else if(!stoppingCamera){
+        cameraState('録画データなし','');
         status('camStatus','録画データが空でした。もう一度試してください。','err');
       }
     };
     rec.start();
+    cameraState('録画中','live');
     status('camStatus',`動きを検知！録画中（${rec.mimeType||mime||'ブラウザ標準形式'}）`,'ok');
   }catch(e){
     recordingActive=false;
+    cameraState('録画開始エラー','');
     status('camStatus','録画開始エラー：'+e.message,'err');
   }
 }
@@ -145,8 +150,10 @@ function detect(){
       lastMotion=now;
       if(!recordingActive)startEventRecording();
     }
-    if(recordingActive&&now-lastMotion>Number($('quiet').value)*1000)stopEventRecording();
-    if(recordingActive&&now-recordingStarted>Number($('max').value)*1000)stopEventRecording();
+    const elapsed=now-recordingStarted;
+    const minimumReached=elapsed>=30000;
+    if(recordingActive&&minimumReached&&now-lastMotion>Number($('quiet').value)*1000)stopEventRecording();
+    if(recordingActive&&elapsed>=Number($('max').value)*1000)stopEventRecording();
   }
   if(!stoppingCamera)raf=requestAnimationFrame(detect);
 }
@@ -160,6 +167,7 @@ async function upload(blob){
   if(a.error)throw a.error;
   const b=await db.from('pet_recordings').insert({user_id:user.id,storage_path:path,created_at:now.toISOString(),bytes:blob.size});
   if(b.error){await db.storage.from('pet-events').remove([path]);throw b.error}
+  cameraState('待機中','good');
   status('camStatus',`クラウド保存完了 ${(blob.size/1048576).toFixed(1)}MB (${ext.toUpperCase()})`,'ok');
   await history();
 }
@@ -175,8 +183,10 @@ $('start').onclick=async()=>{
     raf=requestAnimationFrame(detect);
     $('start').disabled=true;$('stop').disabled=false;$('conn').textContent='カメラ稼働中';
     const supported=['video/mp4;codecs="avc1.42E01E"','video/mp4','video/webm;codecs=vp8','video/webm'].filter(t=>MediaRecorder.isTypeSupported(t));
+    cameraState('動体検知中','good');
     status('camStatus',`動体検知中。録画対応形式：${supported.join(' / ')||'ブラウザ標準'}。画面を開いたままにしてください。`,'ok');
   }catch(e){
+    cameraState('開始できません','');
     status('camStatus',e.message,'err');
     if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
   }
@@ -193,6 +203,7 @@ $('stop').onclick=async()=>{
   if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
   $('v').srcObject=null;$('v').style.display='none';$('ph').classList.remove('hidden');
   $('start').disabled=false;$('stop').disabled=true;$('conn').textContent='停止';
+  cameraState('停止中','');
   status('camStatus','カメラを停止しました。録画の保存処理はバックグラウンドで続きます。');
 };
 
@@ -200,15 +211,15 @@ async function history(){
   await auth();
   const r=await db.from('pet_recordings').select('*').order('created_at',{ascending:false}).limit(100);
   if(r.error)throw r.error;
-  const rows=r.data,total=rows.reduce((s,x)=>s+(x.bytes||0),0);
-  status('usage',`${rows.length}件 / ${(total/1048576).toFixed(1)}MB（表示中の録画合計）`);
+  const rows=r.data,total=rows.reduce((s,x)=>s+(x.bytes||0),0),favorites=rows.filter(x=>x.is_favorite).length;
+  status('usage',`${rows.length}件 / ${(total/1048576).toFixed(1)}MB（表示中の録画合計）・お気に入り ${favorites}件`);
   $('list').innerHTML='';
   if(!rows.length){$('list').textContent='録画はまだありません';return}
   for(const x of rows){
     const d=document.createElement('div');d.className='record';
-    const t=document.createElement('span'),date=document.createElement('b');
-    date.textContent=new Date(x.created_at).toLocaleString('ja-JP');
-    const size=document.createElement('small');size.textContent=`${(x.bytes/1048576).toFixed(1)}MB`;
+    const t=document.createElement('span');t.className='record-info';
+    const date=document.createElement('b');date.textContent=new Date(x.created_at).toLocaleString('ja-JP');
+    const size=document.createElement('small');size.textContent=`${((x.bytes||0)/1048576).toFixed(1)}MB`;
     t.append(date,document.createElement('br'),size);
     const p=document.createElement('button');p.className='btn';p.textContent='再生';
     p.onclick=async()=>{
@@ -218,6 +229,13 @@ async function history(){
         if(u.error)throw u.error;window.location.href=u.data.signedUrl;
       }catch(e){alert('動画を開けませんでした：'+e.message);p.disabled=false;p.textContent='再生'}
     };
+    const fav=document.createElement('button');fav.className='btn'+(x.is_favorite?' favorite':'');fav.textContent=x.is_favorite?'★ お気に入り':'☆ お気に入り';
+    fav.onclick=async()=>{
+      fav.disabled=true;
+      const result=await db.from('pet_recordings').update({is_favorite:!x.is_favorite}).eq('id',x.id);
+      if(result.error){alert('お気に入りを更新できませんでした：'+result.error.message);fav.disabled=false;return}
+      await history();
+    };
     const del=document.createElement('button');del.className='btn danger';del.textContent='削除';
     del.onclick=async()=>{
       if(!confirm('この動画を削除？'))return;
@@ -225,10 +243,28 @@ async function history(){
       const b=await db.from('pet_recordings').delete().eq('id',x.id);if(b.error)return alert(b.error.message);
       await history();
     };
-    const buttons=document.createElement('span');buttons.className='inline';buttons.append(p,del);
+    const buttons=document.createElement('span');buttons.className='record-actions';buttons.append(p,fav,del);
     d.append(t,buttons);$('list').append(d);
   }
 }
+$('bulkDelete').onclick=async()=>{
+  try{
+    await auth();
+    const r=await db.from('pet_recordings').select('id,storage_path,is_favorite');
+    if(r.error)throw r.error;
+    const targets=r.data.filter(x=>!x.is_favorite);
+    if(!targets.length){alert('削除対象の動画はありません。');return}
+    if(!confirm(`お気に入り以外の${targets.length}本を一括削除します。よろしいですか？`))return;
+    const paths=targets.map(x=>x.storage_path);
+    const a=await db.storage.from('pet-events').remove(paths);
+    if(a.error)throw a.error;
+    const ids=targets.map(x=>x.id);
+    const b=await db.from('pet_recordings').delete().in('id',ids);
+    if(b.error)throw b.error;
+    alert(`${targets.length}本を削除しました。お気に入りは残っています。`);
+    await history();
+  }catch(e){alert('一括削除に失敗しました：'+e.message)}
+};
 $('refresh').onclick=()=>history().catch(e=>status('usage',e.message,'err'));
 </script>
 </body>
