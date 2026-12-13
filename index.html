@@ -27,10 +27,10 @@ input[type=range]{accent-color:#55a9dc}@media(min-width:720px){.cols{display:gri
 <header class="head"><div class="brand"><div class="logo">🐾</div><div><h1>PetCam</h1><small>おうちの見守りカメラ</small></div></div><span class="pill" id="conn">未ログイン</span></header>
 <section class="panel">
 <h2>クラウド接続・ログイン</h2><p class="sub">SupabaseのURLと公開キーを入力。同じアカウントで2台からログインします。</p>
-<div class="field"><label>Supabase Project URL</label><input id="url" placeholder="https://xxxx.supabase.co"></div>
-<div class="field"><label>anon / publishable key</label><input id="key" placeholder="sb_publishable_..."></div>
-<div class="field"><label>メールアドレス</label><input id="email" type="email"></div>
-<div class="field"><label>パスワード</label><input id="pass" type="password"></div>
+<div class="field"><label>Supabase Project URL</label><input id="url" placeholder="https://xxxx.supabase.co" autocomplete="url"></div>
+<div class="field"><label>anon / publishable key</label><input id="key" placeholder="sb_publishable_..." autocomplete="off"></div>
+<div class="field"><label>メールアドレス</label><input id="email" type="email" autocomplete="username"></div>
+<div class="field"><label>パスワード</label><input id="pass" type="password" autocomplete="current-password"></div>
 <div class="actions"><button class="btn primary" id="login">ログイン / 新規登録</button><button class="btn" id="logout">ログアウト</button></div>
 <div class="status" id="auth">Supabaseの設定が必要です。</div>
 </section>
@@ -60,6 +60,27 @@ const $=x=>document.getElementById(x);
 let db,user,stream,rec,raf,prev=null;
 let recordingParts=[],recordingActive=false,lastMotion=0,recordingStarted=0;
 let uploadQueue=Promise.resolve(),stoppingCamera=false;
+const CONFIG_STORAGE_KEY='petcam_connection_v1';
+
+// 接続先・公開キー・メールアドレス・パスワードをこの端末のブラウザ内に保存する。
+function saveConnection(){
+  const config={url:$('url').value.trim(),key:$('key').value.trim(),email:$('email').value.trim(),password:$('pass').value};
+  try{localStorage.setItem(CONFIG_STORAGE_KEY,JSON.stringify(config));}catch(e){}
+}
+function restoreConnection(){
+  try{
+    const config=JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY)||'null');
+    if(!config)return false;
+    $('url').value=config.url||'';$('key').value=config.key||'';$('email').value=config.email||'';$('pass').value=config.password||'';
+    return !!(config.url&&config.key);
+  }catch(e){return false}
+}
+function createClientFromFields(){
+  const url=$('url').value.trim(),key=$('key').value.trim();
+  if(!url||!key)throw Error('Supabase URLと公開キーを入力してください');
+  db=window.supabase.createClient(url,key);
+  return db;
+}
 
 function status(id,t,cl=''){$(id).textContent=t;$(id).className='status '+cl}
 function cameraState(label,kind=''){ $('recordingLabel').textContent=label; $('recordingStatus').className='cam-indicator '+kind; }
@@ -72,7 +93,8 @@ $('sens').oninput=e=>$('sv').textContent=e.target.value;
 
 $('login').onclick=async()=>{
   try{
-    db=window.supabase.createClient($('url').value.trim(),$('key').value.trim());
+    saveConnection();
+    createClientFromFields();
     let r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
     if(r.error&&r.error.message.toLowerCase().includes('invalid login')){
       r=await db.auth.signUp({email:$('email').value.trim(),password:$('pass').value});
@@ -84,7 +106,7 @@ $('login').onclick=async()=>{
   }catch(e){status('auth',e.message,'err')}
 };
 $('logout').onclick=async()=>{
-  if(db)await db.auth.signOut();user=null;$('conn').textContent='未ログイン';status('auth','ログアウトしました');
+  if(db)await db.auth.signOut();user=null;try{const c=JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY)||'{}');delete c.password;localStorage.setItem(CONFIG_STORAGE_KEY,JSON.stringify(c));}catch(e){}$('pass').value='';$('conn').textContent='未ログイン';status('auth','ログアウトしました。保存したパスワードも消去しました。');
 };
 async function auth(){
   if(!db)throw Error('Supabaseへログインしてください');
@@ -266,6 +288,34 @@ $('bulkDelete').onclick=async()=>{
   }catch(e){alert('一括削除に失敗しました：'+e.message)}
 };
 $('refresh').onclick=()=>history().catch(e=>status('usage',e.message,'err'));
+
+// ホーム画面アプリを再起動したら、保存済みセッションを復元。セッションがなければ保存済みパスワードで自動ログインする。
+(async function restoreLogin(){
+  if(!restoreConnection())return;
+  try{
+    createClientFromFields();
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(data.session){
+      user=data.session.user;
+      $('conn').textContent='ログイン済み';
+      status('auth','ログイン状態を復元しました。パスワード入力は不要です。','ok');
+      await history();
+    }else if($('email').value.trim()&&$('pass').value){
+      const login=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+      if(login.error)throw login.error;
+      user=login.data.user;$('conn').textContent='ログイン済み';
+      status('auth','保存済みパスワードで自動ログインしました。','ok');
+      if(user)await history();
+    }else{
+      $('conn').textContent='ログイン待ち';
+      status('auth','接続設定を復元しました。パスワードを入力してログインしてください。');
+    }
+  }catch(e){
+    $('conn').textContent='接続確認';
+    status('auth','接続設定を復元できませんでした：'+e.message,'err');
+  }
+})();
 </script>
 </body>
 </html>
